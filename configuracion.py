@@ -14,7 +14,7 @@ class Configuracion:
     proyecto de Google Cloud.
     """
 
-    CLAVE_API_GOOGLE = os.environ.get("CLAVE_API_GOOGLE", "COLOCA_AQUI_TU_API_KEY")
+    CLAVE_API_GOOGLE = ("AIzaSyBI7-JK1Ll0OQGwG7n0tTdkQAYRDN4f094")
 
     TIPO_VEHICULO_PREDETERMINADO = "GASOLINE"
     PRECIO_GASOLINA_MXN = float(os.environ.get("PRECIO_GASOLINA_MXN", 23.99))
