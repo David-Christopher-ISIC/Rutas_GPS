@@ -1,0 +1,976 @@
+:root {
+    --primary: #00c2ff;
+    --primary-dark: #0097c7;
+    --accent: #7c3aed;
+    --surface: rgba(15, 23, 42, 0.94);
+    --surface-soft: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.25);
+    --danger: #fb4d5f;
+    --danger-soft: rgba(251, 77, 95, 0.16);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --success: #22c55e;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: #020617;
+}
+
+body {
+    overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+#mapa {
+    width: 100vw;
+    height: 100vh;
+}
+
+/* PANEL PRINCIPAL */
+.panel {
+    position: fixed;
+    top: 50%;
+    left: 26px;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: min(390px, calc(100vw - 40px));
+    max-height: calc(100vh - 52px);
+    overflow-y: auto;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.97), rgba(30, 41, 59, 0.94));
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.panel.closed {
+    transform: translate(-120%, -50%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.panel-header,
+.dialog-header,
+.results-title,
+.dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.panel-header h1,
+.dialog-header h2,
+.results-title h2 {
+    margin: 0;
+}
+
+.panel-header h1 {
+    font-size: 1.75rem;
+    letter-spacing: -0.04em;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--primary);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.icon-button,
+.clear-button,
+.floating-menu {
+    border: 0;
+    display: inline-grid;
+    place-items: center;
+}
+
+.icon-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0, 194, 255, 0.14);
+    color: var(--primary);
+    font-weight: 900;
+}
+
+.floating-menu {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 12;
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow);
+    font-size: 1.4rem;
+}
+
+/* FORMULARIO */
+.form-section {
+    margin-top: 22px;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(2, 6, 23, 0.55);
+}
+
+.point {
+    width: auto;
+    height: auto;
+    display: inline-block;
+
+    background: transparent !important;
+    border-radius: 0 !important;
+
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.point-a,
+.point-b {
+    background: transparent !important;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px 13px;
+    color: var(--text);
+    background: rgba(2, 6, 23, 0.62);
+    outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748b;
+}
+
+.input-row input {
+    border: 0;
+    padding: 9px 2px;
+    background: transparent;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0, 194, 255, 0.14);
+}
+
+.clear-button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--muted);
+    font-size: 1.2rem;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* BOTONES */
+.button-row,
+.zones-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+button.primary-button,
+button.secondary-button,
+button.danger-button,
+button.danger-light-button {
+    min-height: 43px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-weight: 900;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+button.primary-button:hover,
+button.secondary-button:hover,
+button.danger-button:hover,
+button.danger-light-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.primary-button {
+    color: #00111a;
+    background: linear-gradient(135deg, var(--primary), #67e8f9);
+}
+
+.primary-button:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.secondary-button {
+    color: var(--text);
+    background: rgba(148, 163, 184, 0.14);
+    border-color: var(--border) !important;
+}
+
+.danger-button {
+    color: white;
+    background: var(--danger);
+}
+
+.danger-light-button {
+    color: #fecdd3;
+    background: var(--danger-soft);
+}
+
+.danger-light-button.active {
+    color: white;
+    background: var(--danger);
+}
+
+/* TEXTOS Y MENSAJES */
+.map-help,
+.small-text,
+.route-description {
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.map-help,
+.small-text {
+    font-size: 0.76rem;
+}
+
+.map-help {
+    margin: 11px 0 0;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    background: rgba(0, 194, 255, 0.14);
+    color: #bae6fd;
+    border: 1px solid rgba(0, 194, 255, 0.2);
+}
+
+.message.error {
+    background: rgba(251, 77, 95, 0.14);
+    color: #fecdd3;
+}
+
+.message.success {
+    background: rgba(34, 197, 94, 0.14);
+    color: #bbf7d0;
+}
+
+/* RESULTADOS */
+.results {
+    margin-top: 18px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.results-title h2 {
+    font-size: 1.1rem;
+}
+
+.warning-badge {
+    border-radius: 999px;
+    padding: 6px 10px;
+    color: #fde68a;
+    background: var(--warning-soft);
+    font-size: 0.72rem;
+    font-weight: 900;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.metric {
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(2, 6, 23, 0.48);
+}
+
+.metric span,
+.metric strong {
+    display: block;
+}
+
+.metric span {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.metric strong {
+    font-size: 1.08rem;
+}
+
+.metric.total {
+    color: #00111a;
+    background: linear-gradient(135deg, var(--primary), #67e8f9);
+    border-color: transparent;
+}
+
+.metric.total span {
+    color: #0f172a;
+}
+
+.route-description {
+    margin: 13px 0 5px;
+    font-size: 0.84rem;
+}
+
+.result-block {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(2, 6, 23, 0.45);
+    border: 1px solid var(--border);
+}
+
+.result-block h3 {
+    margin: 0 0 9px;
+    font-size: 0.93rem;
+}
+
+.result-block ul {
+    margin: 0;
+    padding-left: 19px;
+}
+
+.result-block li {
+    margin: 5px 0;
+    color: #cbd5e1;
+    font-size: 0.8rem;
+}
+
+.tolls-list {
+    display: grid;
+    gap: 8px;
+}
+
+.toll-item {
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border);
+}
+
+.toll-item strong,
+.toll-item span {
+    display: block;
+}
+
+.toll-item span {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+/* DIÁLOGO */
+.zone-dialog {
+    width: min(570px, calc(100vw - 28px));
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.zone-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.zone-dialog form {
+    padding: 22px;
+}
+
+.dialog-header {
+    margin-bottom: 14px;
+}
+
+.dialog-header h2 {
+    font-size: 1.25rem;
+}
+
+.dialog-actions {
+    margin-top: 20px;
+}
+
+.dialog-spacer {
+    flex: 1;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.pac-container {
+    z-index: 10000;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .panel {
+        top: 10px;
+        left: 10px;
+        transform: none;
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        border-radius: 22px;
+    }
+
+    .panel.closed {
+        transform: translateX(calc(-100% - 45px));
+    }
+
+    .floating-menu {
+        top: 10px;
+        left: 10px;
+    }
+
+    .two-columns,
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-row,
+    .zones-toolbar {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   REDISEÑO FINAL: PANEL INFERIOR HORIZONTAL EN 3 CUADROS
+   ========================================================= */
+
+/* Panel inferior general */
+.panel {
+    top: auto !important;
+    left: 18px !important;
+    right: 18px !important;
+    bottom: 18px !important;
+    transform: none !important;
+
+    width: auto !important;
+    max-height: 43vh;
+    overflow-y: auto;
+
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 1.25fr;
+    grid-template-areas:
+        "header header header"
+        "form zones results"
+        "message zones results";
+    gap: 14px;
+
+    padding: 15px;
+    border-radius: 24px;
+}
+
+/* Animación al ocultar panel */
+.panel.closed {
+    transform: translateY(130%) !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Encabezado del panel */
+.panel-header {
+    grid-area: header;
+    margin: 0;
+    padding: 0 4px 2px;
+}
+
+.panel-header h1 {
+    font-size: 1.25rem;
+}
+
+.eyebrow {
+    font-size: 0.6rem;
+}
+
+/* Cuadro inferior izquierdo */
+.form-section {
+    grid-area: form;
+    margin-top: 0 !important;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(2, 6, 23, 0.48);
+}
+
+/* Mensajes debajo del formulario */
+.message {
+    grid-area: message;
+    margin-top: 0 !important;
+}
+
+/* Cuadro inferior central */
+.zones-toolbar {
+    grid-area: zones;
+    margin-top: 0 !important;
+    padding: 14px;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(2, 6, 23, 0.48);
+}
+
+.zones-toolbar::before {
+    content: "Zonas rojas";
+    display: block;
+    margin-bottom: 2px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.zones-toolbar button {
+    width: 100%;
+}
+
+/* Texto de ayuda de zonas */
+.map-help {
+    grid-area: zones;
+    align-self: end;
+    margin: 0 !important;
+    padding: 9px 11px;
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.12);
+    font-size: 0.7rem;
+}
+
+/* Cuadro inferior derecho */
+.results {
+    grid-area: results;
+    margin-top: 0 !important;
+    padding: 14px;
+    overflow-y: auto;
+
+    border-top: 0 !important;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(2, 6, 23, 0.48);
+}
+
+/* Compactar formulario */
+label {
+    margin: 7px 0 4px;
+    font-size: 0.68rem;
+}
+
+.input-row {
+    min-height: 42px;
+    padding: 5px 8px;
+}
+
+.point {
+    width: 30px;
+    height: 30px;
+    font-size: 0.78rem;
+}
+
+input,
+select,
+textarea {
+    padding: 8px 10px;
+}
+
+.input-row input {
+    padding: 7px 2px;
+}
+
+.two-columns {
+    gap: 8px;
+}
+
+/* Botones de calcular y limpiar */
+.button-row {
+    margin-top: 11px;
+}
+
+.button-row button {
+    flex: 1;
+}
+
+/* Resultados más compactos */
+.results-title h2 {
+    font-size: 1rem;
+}
+
+.metric-grid {
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.metric {
+    padding: 10px;
+}
+
+.metric span {
+    font-size: 0.68rem;
+}
+
+.metric strong {
+    font-size: 0.95rem;
+}
+
+.route-description {
+    margin: 10px 0 4px;
+    font-size: 0.76rem;
+}
+
+.result-block {
+    margin-top: 9px;
+    padding: 10px;
+}
+
+.result-block h3 {
+    font-size: 0.85rem;
+}
+
+.result-block li {
+    font-size: 0.74rem;
+}
+
+/* Botón flotante */
+.floating-menu {
+    top: 18px;
+    left: 18px;
+}
+
+/* En pantallas medianas, reducir altura ocupada */
+@media (max-height: 760px) {
+    .panel {
+        max-height: 50vh;
+    }
+
+    .panel-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .form-section,
+    .zones-toolbar,
+    .results {
+        padding: 11px;
+    }
+}
+
+/* Responsive: en pantallas pequeñas se apila */
+@media (max-width: 950px) {
+    .panel {
+        top: 10px !important;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: auto !important;
+
+        max-height: 48vh !important;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "form"
+            "zones"
+            "message"
+            "results";
+    }
+
+    .panel.closed {
+        transform: translateX(calc(-100% - 45px)) !important;
+    }
+
+    .zones-toolbar {
+        height: auto;
+    }
+
+    .map-help {
+        grid-area: zones;
+        position: static;
+        align-self: auto;
+        margin-top: 8px !important;
+    }
+
+    .two-columns,
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* TÍTULO SUPERIOR IZQUIERDO SOBRE EL MAPA */
+.titulo-flotante {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 99999;
+
+    width: 630px;
+    min-height: 95px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 20px 28px;
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        160deg,
+        rgba(15, 23, 42, 0.97),
+        rgba(30, 41, 59, 0.94)
+    );
+
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+}
+
+.titulo-flotante h1 {
+    margin: 0;
+    color: white;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+}
+
+.boton-cerrar-panel {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+}
+
+/* Panel inferior sin espacio para header */
+.panel {
+    grid-template-areas:
+        "form zones results"
+        "message zones results" !important;
+}
+
+/* ======================================
+   AUMENTAR TAMAÑO DE TEXTO DEL PANEL
+   ====================================== */
+
+/* Etiquetas */
+label {
+    font-size: 0.85rem !important;
+}
+
+/* Campos de entrada */
+input,
+select,
+textarea {
+    font-size: 0.95rem !important;
+}
+
+/* Botones */
+.primary-button,
+.secondary-button,
+.danger-button,
+.danger-light-button {
+    font-size: 0.95rem !important;
+}
+
+/* Texto informativo */
+.map-help,
+.small-text,
+.message {
+    font-size: 0.90rem !important;
+}
+
+/* Título de resultados */
+.results-title h2 {
+    font-size: 1.3rem !important;
+}
+
+/* Nombre de cada métrica */
+.metric span {
+    font-size: 0.85rem !important;
+}
+
+/* Valor de cada métrica */
+.metric strong {
+    font-size: 1.25rem !important;
+    font-weight: 800;
+}
+
+/* Casetas y zonas */
+.result-block h3 {
+    font-size: 1.05rem !important;
+}
+
+.result-block li,
+.toll-item {
+    font-size: 0.90rem !important;
+}
+
+/* Títulos de secciones */
+.zones-toolbar::before {
+    font-size: 0.95rem !important;
+}
+
+/* Origen y destino */
+.point {
+    width: 34px;
+    height: 34px;
+    font-size: 0.90rem;
+}
+
+/* ======================================
+   TEXTO GRANDE PARA MONITORES GRANDES
+   ====================================== */
+
+/* Etiquetas */
+label {
+    font-size: 1rem !important;
+    font-weight: 800;
+}
+
+/* Entradas y selectores */
+input,
+select,
+textarea {
+    font-size: 1.05rem !important;
+}
+
+/* Botones */
+.primary-button,
+.secondary-button,
+.danger-button,
+.danger-light-button {
+    font-size: 1.05rem !important;
+    font-weight: 700;
+}
+
+/* Ayudas y mensajes */
+.map-help,
+.small-text,
+.message {
+    font-size: 1rem !important;
+}
+
+/* Resultado del viaje */
+.results-title h2 {
+    font-size: 1.6rem !important;
+    font-weight: 900;
+}
+
+/* Texto descriptivo de las métricas */
+.metric span {
+    font-size: 1rem !important;
+    font-weight: 600;
+}
+
+/* Valores principales */
+.metric strong {
+    font-size: 1.65rem !important;
+    font-weight: 900;
+}
+
+/* Títulos de bloques */
+.result-block h3 {
+    font-size: 1.2rem !important;
+}
+
+/* Casetas y zonas */
+.result-block li,
+.toll-item {
+    font-size: 1rem !important;
+}
+
+/* Texto "ZONAS ROJAS" */
+.zones-toolbar::before {
+    font-size: 1rem !important;
+}
+
+/* Letras A y B */
+.point {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+}
